@@ -21,9 +21,9 @@ android {
     }
 
     defaultConfig {
-        applicationId "com.example.realtimeaudiotranslate"
-        minSdkVersion 21
-        targetSdkVersion 31
+        namespace "com.example.realtimeaudiotranslate"
+        minSdkVersion 24
+        targetSdkVersion 35
 
         versionCode 17
         versionName "1.17"
@@ -53,5 +53,6 @@ dependencies {
     implementation 'com.github.arcadefire:nice-spinner:1.4'
     implementation 'com.tencent.bugly:crashreport:latest.release'
     implementation 'com.tencent.bugly:nativecrashreport:latest.release'
-    implementation 'com.github.highras:rtvt-android:2.0.4'
+    api 'com.github.highras:fpnn:2.0.8'
+//    implementation 'com.github.highras:rtvt-android:2.0.4'
 }

@@ -62,9 +62,9 @@ import java.util.TimerTask;
 
 public class MainActivity extends Activity {
     ArrayList<String> realLog =  new ArrayList<>();
-    long pid  =0;
-    String endpoint ="";
-    String key = "";
+    long pid  =81700001;
+    String endpoint ="rtvt.ilivedata.com:14001";
+    String key = "YXNkZmdo";
 
 //    {{
 //        add("en");
@@ -453,8 +453,9 @@ public class MainActivity extends Activity {
 
         String srclang = ((CItem)(srcspinner.getSelectedItem())).getValue();
         String destlang = ((CItem)(destspinner.getSelectedItem())).getValue();
+        JSONObject jj = new JSONObject();
         showToast(MainActivity.this, "开始测试");
-        client.startTranslate(srclang, destlang, null, true, true, true, false,"","123456", RTVTStruct.Codec.PCM,"hello world",new RTVTUserInterface.IRTVTCallback<RTVTStruct.VoiceStream>() {
+        client.startTranslate(srclang, destlang, null, true, true, true, false,"","123456", RTVTStruct.Codec.PCM,jj,"","",new RTVTUserInterface.IRTVTCallback<Long>() {
             @Override
             public void onError(RTVTStruct.RTVTAnswer answer) {
                 String msg = "startTranslate failed " + answer.getErrInfo();
@@ -465,9 +466,9 @@ public class MainActivity extends Activity {
             }
 
             @Override
-            public void onSuccess(RTVTStruct.VoiceStream voiceStream) {
-                addlog("startTranslate ok streamId:" + voiceStream.streamId + " srcLang:" + srclang + " dstLang:" + destlang);
-                streamId = voiceStream.streamId;
+            public void onSuccess(Long along) {
+                addlog("startTranslate ok streamId:" + along+ " srcLang:" + srclang + " dstLang:" + destlang);
+                streamId = along;
                 RTCEngine.setVoiceStat(true);
             }
         });
@@ -616,6 +617,7 @@ public class MainActivity extends Activity {
 //        srcadapter = new ArrayAdapter(this, android.R.layout.simple_list_item_1, srcarrayList);
 //        destadapter = new ArrayAdapter(this, android.R.layout.simple_list_item_1, destarrayList);
 
+        DisplayUtils.immersiveBar(this,true);
         srcadapter = new MyAdapter(this, android.R.layout.simple_list_item_1, srcarrayList);
         destadapter = new MyAdapter(this, android.R.layout.simple_list_item_1, destarrayList);
         audioTrackManager = AudioTrackManager.getInstance();
@@ -674,7 +676,7 @@ public class MainActivity extends Activity {
                 long ts = System.currentTimeMillis() / 1000;
                 String realToken = ApiSecurityExample.genHMACToken(pid, ts, key);
 
-                client.login(realToken, ts, new RTVTUserInterface.IRTVTEmptyCallback() {
+                client.login(realToken, ts,"12345","aaabbccc","1.0.0", new RTVTUserInterface.IRTVTEmptyCallback() {
                     @Override
                     public void onError(RTVTStruct.RTVTAnswer answer) {
                         runOnUiThread(new Runnable() {

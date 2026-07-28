@@ -5,15 +5,10 @@
 - [测试案例](#DEMO)
 
 ### 版本支持
-- 最低支持Android版本为5.0(api21)
+- 最低支持Android版本为7.0(api21)
 
 ### 使用说明
-    dependencies {
-      implementation 'com.github.highras:rtvt-android:2.0.4'
-    }
-  - 更新至2.0.4
-    - 1.增加链接保活机制
-    - 2.增加自动混淆
+
 
 
 - rtvt实时语音翻译需要的权限
@@ -49,9 +44,10 @@
     
     client = RTVTClient.CreateClient(endpoint, pid, new RTVTExampleQuestProcessor(), this.getApplicationContext());
 
-    client.login(String token, IRTVTEmptyCallback  callback)
+    client.login(realToken, ts,"12345","aaabbccc","1.0.0", new RTVTUserInterface.IRTVTEmptyCallback() )
 
-    client.startTranslate(srclang, destlang, null, true, true, true, false,"xxxx",new RTVTUserInterface.IRTVTCallback<RTVTStruct.VoiceStream>() {})
+        client.startTranslate(srclang, destlang, null, true, true, true, false,"","123456", RTVTStruct.Codec.PCM,jj,"","",new RTVTUserInterface.IRTVTCallback<Long>() )
+
     
     client.sendVoice(long streamId, long seq, byte[] voicedata, UserInterface.IRTVTEmptyCallback callback) 
     
@@ -68,13 +64,14 @@
     public RTVTAnswer login(String token, long ts)
 
     /**
-     *rtvt登录  async
+     *rtvt登陆  async
      * @param token  计算的token
      * @param ts  生成token的时间戳
      * @param callback 登陆结果回调
      */
-    public void login(final String token, final long ts, final RTVTUserInterface.IRTVTEmptyCallback callback)
-
+    public void login(final String token, final long ts, String userId, String deviceId, String version,final RTVTUserInterface.IRTVTEmptyCallback callback) {
+        new Thread(() -> login(callback, token, ts,userId, deviceId,version)).start();
+    }
 
     /**
      *开始实时翻译语音流(需要先login成功)
@@ -85,12 +82,13 @@
      * @param tempResult 是否需要临时结果 如果设置为true 临时识别结果和翻译结果通过recognizedTempResult和translatedTempResult回调(用于长句快速的返回)
      * @param transResult 是否需要翻译结果 如果设置为true 翻译结果通过translatedResult回调
      * @param ttsResult 是否需要TTS结果，TTS仅合成最终翻译结果
-     * @param ttsSpeaker tts音色种类
+     * @param ttsSpeaker tts音色
      * @param userId  后台显示便于查询 （业务端可以和返回的streamid绑定）
-     * @param codec
-     * @param attrs 用户自定义额外信息(建议json格式)
+     * @param codec 音频编码格式
+     * @param hotWordListId 热词表id
+     * @param attrs 用户自定义额外信息
      */
-    public void startTranslate(String srcLanguage, String destLanguage, List<String> srcAltLanguage, boolean asrResult, boolean tempResult, boolean transResult, boolean ttsResult, String ttsSpeaker, String userId, RTVTStruct.Codec codec, String attrs, final RTVTUserInterface.IRTVTCallback<VoiceStream> callback)
+    public void startTranslate(String srcLanguage, String destLanguage, List<String> srcAltLanguage, boolean asrResult, boolean tempResult, boolean transResult, boolean ttsResult, String ttsSpeaker, String userId, RTVTStruct.Codec codec , JSONObject attrs,  String model,String hotWordListId,RTVTUserInterface.IRTVTCallback<Long> callback)
 
 
     /**
