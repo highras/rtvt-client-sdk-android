@@ -62,16 +62,10 @@ import java.util.TimerTask;
 
 public class MainActivity extends Activity {
     ArrayList<String> realLog =  new ArrayList<>();
-    long pid  =81700001;
+    long pid  = 0;
     String endpoint ="rtvt.ilivedata.com:14001";
-    String key = "YXNkZmdo";
+    String key = "";
 
-//    {{
-//        add("en");
-//        add("es");
-//        add("pt");
-//    }};
-    ;
     Context mycontext;
     void addlog(String msg){
         runOnUiThread(new Runnable() {
