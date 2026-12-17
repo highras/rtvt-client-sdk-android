@@ -129,9 +129,10 @@
      * @param tempResult 是否需要临时识别结果和临时翻译结果 如果设置为true 临时识别结果通过recognizedTempResult回调 翻译临时结果通过translatedTempResult回调(用于长句快速返回)
      * @param ttsResult 是否需要TTS结果，TTS仅合成最终翻译结果
      * @param userId  后台显示便于查询 （业务端可以和返回的streamid绑定）
+     * @param codec 音频编码格式
+     * @param attrs 用户自定义额外信息
      */
-    public void multi_startTranslate(String srcLanguage, List<String> srcAltLanguage, boolean asrResult,boolean tempResult, boolean ttsResult, String userId, final RTVTUserInterface.IRTVTCallback<VoiceStream> callback)
-     
+    public void multi_startTranslate(String srcLanguage, List<String> srcAltLanguage, boolean asrResult,boolean tempResult, boolean ttsResult, String userId,RTVTStruct.Codec codec , JSONObject attrs, final RTVTUserInterface.IRTVTCallback<VoiceStream> callback)
 
     /** 释放rtvtclient(释放资源,网络广播监听会持有RTVTClient对象 如果不调用RTVTClient对象会一直持有不释放)
      * 如再次使用 需要重新调用RTVTCenter.initRTVTClient
